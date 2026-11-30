@@ -3,7 +3,7 @@
 Aplicativo mobile em React Native (Expo) para estudar e fixar posições de
 jiu-jitsu com revisão espaçada.
 
-Aluno: Matheus Cruz · Matrícula: 202508817187
+Aluno: Matheus Cruz 
 Disciplina: Programação para Dispositivos Móveis em Android
 
 ## O que o app faz

@@ -1,5 +1,5 @@
 // src/views/PerfilScreen.js
-// View: nome e faixa do usuário, guardados no AsyncStorage.
+// View: nome, faixa, peso e idade, guardados no AsyncStorage.
 import { useCallback, useState } from 'react';
 import {
   Text,
@@ -15,11 +15,14 @@ import {
   FAIXAS,
   carregarPerfil,
   salvarPerfil,
+  validarPerfil,
 } from '../controllers/PerfilController';
 
 export default function PerfilScreen() {
   const [nome, setNome] = useState('');
   const [faixa, setFaixa] = useState('Branca');
+  const [peso, setPeso] = useState('');
+  const [idade, setIdade] = useState('');
   const [nomeSalvo, setNomeSalvo] = useState('');
 
   // Ao abrir a tela, lê o perfil guardado no AsyncStorage
@@ -29,12 +32,19 @@ export default function PerfilScreen() {
         setNome(perfil.nome);
         setNomeSalvo(perfil.nome);
         setFaixa(perfil.faixa);
+        setPeso(perfil.peso != null ? String(perfil.peso) : '');
+        setIdade(perfil.idade != null ? String(perfil.idade) : '');
       });
     }, [])
   );
 
   async function salvar() {
-    await salvarPerfil({ nome, faixa });
+    const erro = validarPerfil({ peso, idade });
+    if (erro) {
+      Alert.alert('Atenção', erro);
+      return;
+    }
+    await salvarPerfil({ nome, faixa, peso, idade });
     setNomeSalvo(nome.trim());
     Alert.alert('Pronto', 'Perfil salvo!');
   }
@@ -68,6 +78,24 @@ export default function PerfilScreen() {
           </TouchableOpacity>
         ))}
       </View>
+
+      <Text style={styles.rotulo}>Peso (kg)</Text>
+      <TextInput
+        style={styles.campo}
+        value={peso}
+        onChangeText={setPeso}
+        placeholder="Ex.: 76"
+        keyboardType="decimal-pad"
+      />
+
+      <Text style={styles.rotulo}>Idade</Text>
+      <TextInput
+        style={styles.campo}
+        value={idade}
+        onChangeText={setIdade}
+        placeholder="Ex.: 25"
+        keyboardType="number-pad"
+      />
 
       <TouchableOpacity style={styles.botao} onPress={salvar}>
         <Text style={styles.botaoTexto}>Salvar perfil</Text>

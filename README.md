@@ -17,7 +17,7 @@ Disciplina: Programação para Dispositivos Móveis em Android
 - Catálogo: posições compartilhadas, vindas de uma API REST, com CRUD
   completo (publicar, editar, excluir) e opção de salvar no caderno pessoal.
 
-- Perfil: nome e faixa do usuário, guardados no AsyncStorage.
+- Perfil: nome e faixa, peso e idade do usuário, guardados no AsyncStorage.
 
 - Notas pessoais:*criptografadas com AES antes de ir para o banco.
 
